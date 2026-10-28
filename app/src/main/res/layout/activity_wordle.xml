@@ -150,7 +150,7 @@
                     <TextView
                         android:layout_width="16dp"
                         android:layout_height="16dp"
-                        android:background="@drawable/cell_absent" />
+                        android:background="@drawable/cell_notpresent" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -201,17 +201,22 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textStyle="bold"
-                android:text="@string/guesses_remaining"
+                android:text="@string/guesses_remainingStart"
                 tools:text="Guesses Remaining: 4" />
         </LinearLayout>
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
+
             <EditText
                 android:id="@+id/guess"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:hint="@string/guess_hint"/>
+                android:digits="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+                android:hint="@string/guess_hint"
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:maxLength="5"
+                android:minHeight="48dp" />
             <Button
                 android:id="@+id/submit"
                 android:layout_width="wrap_content"

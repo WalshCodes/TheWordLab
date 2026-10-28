@@ -23,7 +23,7 @@
         </activity>
         <activity
             android:name=".WordleActivity"
-            android:exported="false"
+            android:exported="true"
             android:windowSoftInputMode="adjustResize" />
     </application>
 

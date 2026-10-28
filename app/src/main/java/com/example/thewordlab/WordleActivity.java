@@ -1,6 +1,11 @@
 package com.example.thewordlab;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +14,13 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class WordleActivity extends AppCompatActivity {
+
+    EditText guessInput;
+    Button submitButton, mainMenuButton;
+    TextView guessesRemainingText;
+    TextView[] row1, row2, row3, row4, row5;
+    TextView[][] rows;
+    WordleGame game;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,6 +32,93 @@ public class WordleActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
 
+        });
+
+        guessInput = findViewById(R.id.guess);
+        submitButton = findViewById(R.id.submit);
+        mainMenuButton = findViewById(R.id.mainMenu);
+        guessesRemainingText = findViewById(R.id.guessesRemaining);
+        row1 = new TextView[5];
+        row2 = new TextView[5];
+        row3 = new TextView[5];
+        row4 = new TextView[5];
+        row5 = new TextView[5];
+        row1[0] = findViewById(R.id.first1);
+        row1[1] = findViewById(R.id.first2);
+        row1[2] = findViewById(R.id.first3);
+        row1[3] = findViewById(R.id.first4);
+        row1[4] = findViewById(R.id.first5);
+        row2[0] = findViewById(R.id.second1);
+        row2[1] = findViewById(R.id.second2);
+        row2[2] = findViewById(R.id.second3);
+        row2[3] = findViewById(R.id.second4);
+        row2[4] = findViewById(R.id.second5);
+        row3[0] = findViewById(R.id.third1);
+        row3[1] = findViewById(R.id.third2);
+        row3[2] = findViewById(R.id.third3);
+        row3[3] = findViewById(R.id.third4);
+        row3[4] = findViewById(R.id.third5);
+        row4[0] = findViewById(R.id.fourth1);
+        row4[1] = findViewById(R.id.fourth2);
+        row4[2] = findViewById(R.id.fourth3);
+        row4[3] = findViewById(R.id.fourth4);
+        row4[4] = findViewById(R.id.fourth5);
+        row5[0] = findViewById(R.id.fifth1);
+        row5[1] = findViewById(R.id.fifth2);
+        row5[2] = findViewById(R.id.fifth3);
+        row5[3] = findViewById(R.id.fifth4);
+        row5[4] = findViewById(R.id.fifth5);
+        rows = new TextView[][]{row1, row2, row3, row4, row5};
+
+        game = new WordleGame();
+
+
+        submitButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                int guessCount;
+                String guess = guessInput.getText().toString().trim().toUpperCase();
+                String error = game.validate(guess);
+                int result[] = new int[game.WORD_LENGTH];
+                if(error.equalsIgnoreCase("empty")){
+                    Toast.makeText(WordleActivity.this, "Please enter a 5 letter word for your guess.", Toast.LENGTH_SHORT).show();
+                    guessInput.setText("");
+                } else if(error.equalsIgnoreCase("length")){
+                    Toast.makeText(WordleActivity.this, "Please enter a 5 letter word for your guess.", Toast.LENGTH_SHORT).show();
+                    guessInput.setText("");
+                } else {
+                    guessCount = game.getGuessCount();
+                    result = game.submitGuess(guess);
+                    for(int i = 0; i < game.WORD_LENGTH; i++){
+                        rows[guessCount][i].setText(String.valueOf(guess.charAt(i)));
+                    }
+
+                    for(int i = 0; i < game.WORD_LENGTH; i++){
+                        if(result[i] == game.CORRECT){
+                            rows[guessCount][i].setBackgroundResource(R.drawable.cell_correct);
+                        } else if(result[i] == game.PRESENT){
+                            rows[guessCount][i].setBackgroundResource(R.drawable.cell_present);
+                        } else {
+                            rows[guessCount][i].setBackgroundResource(R.drawable.cell_notpresent);
+                        }
+                    }
+
+                    guessesRemainingText.setText("Guesses remaining: " + String.valueOf(game.getGuessesRemaining()));
+                    guessInput.setText("");
+
+                    if(game.isOver()){
+                        String message;
+                        if (game.isWon()) {
+                            message = "You solved it in " + game.getGuessCount() + " guesses!";
+                        } else {
+                            message = "Out of guesses! The word was " + game.getSolution();
+                        }
+                        Toast.makeText(WordleActivity.this, message, Toast.LENGTH_LONG).show();
+                    }
+
+                }
+
+            }
         });
     }
 }

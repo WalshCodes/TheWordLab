@@ -7,7 +7,8 @@
     <string name="legend_absent">Not in word</string>
     <string name="legend_present">In word</string>
     <string name="legend_correct">Correct spot in word</string>
-    <string name="guesses_remaining">Guesses Remaining: 5</string>
+    <string name="guesses_remainingStart">Guesses Remaining: 5</string>
+    <string name="guesses_remaining">Guesses Remaining: </string>
     <string name="guess_hint">Enter guess</string>
     <string name="submit">Submit</string>
     <string name="main_menu">Main Menu</string>
