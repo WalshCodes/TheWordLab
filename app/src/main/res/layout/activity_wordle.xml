@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingTop="32dp"
+    tools:context=".WordleActivity">
+    <LinearLayout
+        android:id="@+id/grid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/wordle_title"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/first1"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/first2"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/first3"
+                style="@style/WordleCell" />
+            <TextView
+                android:id="@+id/first4"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/first5"
+                style="@style/WordleCell"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/second1"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/second2"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/second3"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/second4"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/second5"
+                style="@style/WordleCell"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/third1"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/third2"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/third3"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/third4"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/third5"
+                style="@style/WordleCell"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/fourth1"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/fourth2"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/fourth3"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/fourth4"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/fourth5"
+                style="@style/WordleCell"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/fifth1"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/fifth2"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/fifth3"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/fifth4"
+                style="@style/WordleCell"/>
+            <TextView
+                android:id="@+id/fifth5"
+                style="@style/WordleCell"/>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/legendBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            app:layout_constraintTop_toBottomOf="@id/grid"
+            app:layout_constraintStart_toStartOf="@id/grid"
+            app:layout_constraintEnd_toEndOf="@id/grid">
+
+            <!-- Left: the legend column -->
+            <LinearLayout
+                android:id="@+id/legend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <!-- Not in word -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="6dp">
+                    <TextView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:background="@drawable/cell_absent" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/legend_absent" />
+                </LinearLayout>
+
+                <!-- In word -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="6dp">
+                    <TextView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:background="@drawable/cell_present" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/legend_present" />
+                </LinearLayout>
+
+                <!-- Correct spot -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:background="@drawable/cell_correct" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/legend_correct" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Right: the counter -->
+            <TextView
+                android:id="@+id/guessesRemaining"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:text="@string/guesses_remaining"
+                tools:text="Guesses Remaining: 4" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <EditText
+                android:id="@+id/guess"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="@string/guess_hint"/>
+            <Button
+                android:id="@+id/submit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/submit"/>
+        </LinearLayout>
+        <Button
+            android:id="@+id/mainMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/main_menu"/>
+
+    </LinearLayout>
+
+
+</LinearLayout>
