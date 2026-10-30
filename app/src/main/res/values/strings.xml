@@ -2,6 +2,9 @@
     <!-- Main Title -->
     <string name="app_name">TheWordLab</string>
 
+    <!-- Main Title -->
+    <string name="app_name">TheWordLab</string>
+
     <!-- Wordle screen -->
     <string name="wordle_title">Guess the 5 letter word</string>
     <string name="legend_absent">Not in word</string>
@@ -12,6 +15,16 @@
     <string name="guess_hint">Enter guess</string>
     <string name="submit">Submit</string>
     <string name="main_menu">Main Menu</string>
+
+    <!-- Results screen -->
+    <string name="result_solved">You solved it!</string>
+    <string name="result_failed">Out of guesses!</string>
+    <string name="result_word">The word was </string>
+    <string name="result_guesses">Guesses: </string>
+    <string name="result_personal_best">Personal Best: </string>
+    <string name="result_new_pb">New personal best!</string>
+    <string name="result_not_pb">So close! Try again to beat your personal best!</string>
+    <string name="play_again">Play Again</string>
 
     <!-- Validation errors -->
     <string name="error_length">Guess must be a 5 letter word</string>
