@@ -50,8 +50,8 @@ public class ResultActivity extends AppCompatActivity {
             solvedIt.setText(R.string.result_failed);
         }
 
-        revealWord.setText(R.string.result_word + word);
-        totalGuesses.setText(R.string.result_guesses + Integer.toString(guesses));
+        revealWord.setText(getString(R.string.result_word) + " " + word);
+        totalGuesses.setText(getString(R.string.result_guesses) + " " + guesses);
 
         playAgain.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -59,6 +59,7 @@ public class ResultActivity extends AppCompatActivity {
                 if(game == 1){
                     Intent wordle = new Intent(ResultActivity.this, WordleActivity.class);
                     startActivity(wordle);
+                    finish();
                 } 
             }
         });

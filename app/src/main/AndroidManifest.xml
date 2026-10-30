@@ -22,6 +22,9 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".WordleActivity"
+            android:exported="true" />
+        <activity
             android:name=".ResultActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
