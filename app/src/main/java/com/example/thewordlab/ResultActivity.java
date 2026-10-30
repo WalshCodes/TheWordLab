@@ -1,0 +1,68 @@
+package com.example.thewordlab;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+public class ResultActivity extends AppCompatActivity {
+
+    TextView solvedIt, revealWord, totalGuesses, personalBest, newPB;
+    Button playAgain, mainMenu;
+    boolean solved;
+    int guesses, game;
+    String word;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_result);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        solvedIt = findViewById(R.id.solvedIt);
+        revealWord = findViewById(R.id.revealWord);
+        totalGuesses = findViewById(R.id.totalGuesses);
+        personalBest = findViewById(R.id.personalBest);
+        newPB = findViewById(R.id.newPB);
+        playAgain = findViewById(R.id.playAgain);
+        mainMenu = findViewById(R.id.mainMenu);
+
+        Intent i = getIntent();
+        solved = i.getBooleanExtra("solved", false);
+        guesses = i.getIntExtra("guesses", 0);
+        word = i.getStringExtra("word");
+        game = i.getIntExtra("game", 0);
+
+        if(solved){
+            solvedIt.setText(R.string.result_solved);
+        } else {
+            solvedIt.setText(R.string.result_failed);
+        }
+
+        revealWord.setText(R.string.result_word + word);
+        totalGuesses.setText(R.string.result_guesses + Integer.toString(guesses));
+
+        playAgain.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(game == 1){
+                    Intent wordle = new Intent(ResultActivity.this, WordleActivity.class);
+                    startActivity(wordle);
+                } 
+            }
+        });
+
+
+    }
+}

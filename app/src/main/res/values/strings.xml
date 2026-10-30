@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">TheWordLab</string>
+
+    <!-- Results screen -->
+    <string name="result_solved">You solved it!</string>
+    <string name="result_failed">Out of guesses!</string>
+    <string name="result_word">The word was </string>
+    <string name="result_guesses">Guesses: </string>
+    <string name="result_personal_best">Personal Best: </string>
+    <string name="result_new_pb">New personal best!</string>
+    <string name="result_not_pb">So close! Try again to beat your personal best!</string>
+    <string name="play_again">Play Again</string>
+    <string name="main_menu">Main Menu</string>
 </resources>
