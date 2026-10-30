@@ -1,5 +1,6 @@
 package com.example.thewordlab;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -107,13 +108,14 @@ public class WordleActivity extends AppCompatActivity {
                     guessInput.setText("");
 
                     if(game.isOver()){
-                        String message;
-                        if (game.isWon()) {
-                            message = "You solved it in " + game.getGuessCount() + " guesses!";
-                        } else {
-                            message = "Out of guesses! The word was " + game.getSolution();
-                        }
-                        Toast.makeText(WordleActivity.this, message, Toast.LENGTH_LONG).show();
+
+                        Intent resultActivity = new Intent(WordleActivity.this, ResultActivity.class);
+                        resultActivity.putExtra("solved", game.isWon());
+                        resultActivity.putExtra("guesses", game.getGuessCount());
+                        resultActivity.putExtra("word", game.getSolution());
+                        resultActivity.putExtra("game", 1);
+                        startActivity(resultActivity);
+                        finish();
                     }
 
                 }

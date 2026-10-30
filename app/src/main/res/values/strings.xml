@@ -2,9 +2,6 @@
     <!-- Main Title -->
     <string name="app_name">TheWordLab</string>
 
-    <!-- Main Title -->
-    <string name="app_name">TheWordLab</string>
-
     <!-- Wordle screen -->
     <string name="wordle_title">Guess the 5 letter word</string>
     <string name="legend_absent">Not in word</string>
