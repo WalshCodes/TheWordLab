@@ -28,12 +28,14 @@ public class WordleActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_wordle);
+        WordRepository.wordLists(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
 
         });
+
 
         guessInput = findViewById(R.id.guess);
         submitButton = findViewById(R.id.submit);
@@ -78,9 +80,10 @@ public class WordleActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 int guessCount;
-                String guess = guessInput.getText().toString().trim().toUpperCase();
+                String guess = guessInput.getText().toString().trim().toLowerCase();
                 String error = game.validate(guess);
                 int result[] = new int[game.WORD_LENGTH];
+
                 if(error.equalsIgnoreCase("empty")){
                     Toast.makeText(WordleActivity.this, "Please enter a 5 letter word for your guess.", Toast.LENGTH_SHORT).show();
                     guessInput.setText("");
@@ -88,25 +91,28 @@ public class WordleActivity extends AppCompatActivity {
                     Toast.makeText(WordleActivity.this, "Please enter a 5 letter word for your guess.", Toast.LENGTH_SHORT).show();
                     guessInput.setText("");
                 } else {
-                    guessCount = game.getGuessCount();
-                    result = game.submitGuess(guess);
-                    for(int i = 0; i < game.WORD_LENGTH; i++){
-                        rows[guessCount][i].setText(String.valueOf(guess.charAt(i)));
-                    }
-
-                    for(int i = 0; i < game.WORD_LENGTH; i++){
-                        if(result[i] == game.CORRECT){
-                            rows[guessCount][i].setBackgroundResource(R.drawable.cell_correct);
-                        } else if(result[i] == game.PRESENT){
-                            rows[guessCount][i].setBackgroundResource(R.drawable.cell_present);
-                        } else {
-                            rows[guessCount][i].setBackgroundResource(R.drawable.cell_notpresent);
+                    if(WordRepository.isValid(guess)) {
+                        guessCount = game.getGuessCount();
+                        result = game.submitGuess(guess);
+                        for (int i = 0; i < game.WORD_LENGTH; i++) {
+                            rows[guessCount][i].setText(String.valueOf(guess.charAt(i)));
                         }
+
+                        for (int i = 0; i < game.WORD_LENGTH; i++) {
+                            if (result[i] == game.CORRECT) {
+                                rows[guessCount][i].setBackgroundResource(R.drawable.cell_correct);
+                            } else if (result[i] == game.PRESENT) {
+                                rows[guessCount][i].setBackgroundResource(R.drawable.cell_present);
+                            } else {
+                                rows[guessCount][i].setBackgroundResource(R.drawable.cell_notpresent);
+                            }
+                        }
+
+                        guessesRemainingText.setText("Guesses remaining: " + String.valueOf(game.getGuessesRemaining()));
+                        guessInput.setText("");
+                    } else {
+                        Toast.makeText(WordleActivity.this, "Please enter a valid english word for your guess.", Toast.LENGTH_SHORT).show();
                     }
-
-                    guessesRemainingText.setText("Guesses remaining: " + String.valueOf(game.getGuessesRemaining()));
-                    guessInput.setText("");
-
                     if(game.isOver()){
 
                         Intent resultActivity = new Intent(WordleActivity.this, ResultActivity.class);

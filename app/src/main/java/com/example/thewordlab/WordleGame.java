@@ -20,14 +20,12 @@ public class WordleGame {
 
     // Normal game with random word
     public WordleGame() {
-        Random random = new Random();
-        int index = random.nextInt(WORDS.length);
-        this.solution = WORDS[index];
+        this.solution = WordRepository.randomAnswer();
     }
 
     // Game with a chosen word for testing
     public WordleGame(String solution) {
-        this.solution = solution.toUpperCase();
+        this.solution = solution.toLowerCase();
     }
 
     public String validate(String guess){
@@ -42,7 +40,7 @@ public class WordleGame {
     }
 
     public int[] submitGuess(String guess){
-        guess = guess.trim().toUpperCase();
+        guess = guess.trim().toLowerCase();
 
         int[] result = new int[WORD_LENGTH];
         int[] counts = new int[26];
@@ -51,7 +49,7 @@ public class WordleGame {
             if(guess.charAt(i) == solution.charAt(i)){
                 result[i] = CORRECT;
             } else {
-                counts[solution.charAt(i) - 65]++;
+                counts[solution.charAt(i) - 'a']++;
             }
         }
 
@@ -61,7 +59,7 @@ public class WordleGame {
                 continue;
             }
 
-            int letter = guess.charAt(i) - 65;
+            int letter = guess.charAt(i) - 'a';
             if(counts[letter] > 0){
                 result[i] = PRESENT;
                 counts[letter]--;
