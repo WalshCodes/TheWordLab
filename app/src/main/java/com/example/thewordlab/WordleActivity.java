@@ -97,15 +97,40 @@ public class WordleActivity extends AppCompatActivity {
                         for (int i = 0; i < game.WORD_LENGTH; i++) {
                             rows[guessCount][i].setText(String.valueOf(guess.charAt(i)));
                         }
+                        final int row = guessCount;   // lock in the row before guessCount changes
 
                         for (int i = 0; i < game.WORD_LENGTH; i++) {
+                            final View tile = rows[row][i];
+
+                            // pick the colour now (same logic you already had)
+                            final int backgroundColor;
                             if (result[i] == game.CORRECT) {
-                                rows[guessCount][i].setBackgroundResource(R.drawable.cell_correct);
+                                backgroundColor = R.drawable.cell_correct;
                             } else if (result[i] == game.PRESENT) {
-                                rows[guessCount][i].setBackgroundResource(R.drawable.cell_present);
+                                backgroundColor = R.drawable.cell_present;
                             } else {
-                                rows[guessCount][i].setBackgroundResource(R.drawable.cell_notpresent);
+                                backgroundColor = R.drawable.cell_notpresent;
                             }
+
+                            // keeps the 3D flip from looking stretched
+                            tile.setCameraDistance(8000 * tile.getResources().getDisplayMetrics().density);
+
+                            tile.animate()
+                                    //setting flip durations so it is staggered
+                                    .rotationX(90f)
+                                    .setDuration(250)
+                                    .setStartDelay(i * 300L)
+                                    //Swap colour in middle of transition
+                                    .withEndAction(() -> {
+                                        tile.setBackgroundResource(backgroundColor);
+                                        tile.animate()
+                                                //flip back upright
+                                                .rotationX(0f)
+                                                .setDuration(250)
+                                                .setStartDelay(0)
+                                                .start();
+                                    })
+                                    .start();
                         }
 
                         guessesRemainingText.setText("Guesses remaining: " + String.valueOf(game.getGuessesRemaining()));
