@@ -30,4 +30,17 @@
     <string name="error_length">Guess must be a 5 letter word</string>
     <string name="error_letters">Guess can only contain letters</string>
     <string name="error_empty">Please enter a guess</string>
+
+    <!-- Highscore screen -->
+    <string name="highscore_title">Highscores</string>
+    <string name="wordle_highscore_title">Wordle: </string>
+    <string name="wordle_highscore"></string>
+    <string name="wordle_reset">Reset Wordle Highscore</string>
+    <string name="hangman_highscore_title">Hangman: </string>
+    <string name="hangman_highscore"></string>
+    <string name="hangman_reset">Reset Hangman Highscore</string>
+    <string name="wsearch_highscore_title">Word Search: </string>
+    <string name="wsearch_highscore"></string>
+    <string name="wsearch_reset">Reset Word Search Highscore</string>
+
 </resources>
