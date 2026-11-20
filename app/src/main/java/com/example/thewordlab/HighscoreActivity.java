@@ -16,6 +16,9 @@ import androidx.core.view.WindowInsetsCompat;
 public class HighscoreActivity extends AppCompatActivity {
 
     public static final String FILE_NAME = "prefs_file";
+    public static final String WORDLE_HIGHSCORE = "WORDLE_HIGHSCORE";
+    public static final String HANGMAN_HIGHSCORE = "HANGMAN_HIGHSCORE";
+    public static final String WSEARCH_HIGHSCORE = "WSEARCH_HIGHSCORE";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,36 +39,37 @@ public class HighscoreActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
-        wordleHscore.setText(String.valueOf(prefs.getInt("WORDLE_HIGHSCORE", 0)));
-        hangmanHscore.setText(String.valueOf(prefs.getInt("HANGMAN_HIGHSCORE", 0)));
-        wSearchHscore.setText(String.valueOf(prefs.getInt("WSEARCH_HIGHSCORE", 0)));
+        wordleHscore.setText(String.valueOf(prefs.getInt(WORDLE_HIGHSCORE, 0)));
+        hangmanHscore.setText(String.valueOf(prefs.getInt(HANGMAN_HIGHSCORE, 0)));
+        wSearchHscore.setText(String.valueOf(prefs.getInt(WSEARCH_HIGHSCORE, 0)));
 
         wordleReset.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                editor.putInt("WORDLE_HIGHSCORE", 0);
+                editor.putInt(WORDLE_HIGHSCORE, 0);
                 editor.apply();
-                wordleHscore.setText(String.valueOf(prefs.getInt("WORDLE_HIGHSCORE", 0)));
+                wordleHscore.setText(String.valueOf(prefs.getInt(WORDLE_HIGHSCORE, 0)));
             }
         });
 
         hangmanReset.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                editor.putInt("HANGMAN_HIGHSCORE", 0);
+                editor.putInt(HANGMAN_HIGHSCORE, 0);
                 editor.apply();
-                hangmanHscore.setText(String.valueOf(prefs.getInt("HANGMAN_HIGHSCORE", 0)));
+                hangmanHscore.setText(String.valueOf(prefs.getInt(HANGMAN_HIGHSCORE, 0)));
             }
         });
 
         wSearchReset.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                editor.putInt("WSEARCH_HIGHSCORE", 0);
+                editor.putInt(WSEARCH_HIGHSCORE, 0);
                 editor.apply();
-                wSearchHscore.setText(String.valueOf(prefs.getInt("WSEARCH_HIGHSCORE", 0)));
+                wSearchHscore.setText(String.valueOf(prefs.getInt(WSEARCH_HIGHSCORE, 0)));
             }
         });
 
