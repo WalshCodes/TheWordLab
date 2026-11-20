@@ -14,7 +14,7 @@
     <string name="main_menu">Main Menu</string>
 
     <!-- Hangman Screen -->
-
+    <string name="hangman_title">Guess the 6 letter word</string>
 
     <!-- Results screen -->
     <string name="result_solved">You solved it!</string>

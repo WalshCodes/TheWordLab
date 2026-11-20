@@ -26,7 +26,8 @@
             android:exported="true" />
         <activity
             android:name=".HangmanActivity"
-            android:exported="true" />
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ResultActivity"
             android:exported="false"
