@@ -1,6 +1,21 @@
 <resources>
     <!-- Main Title -->
     <string name="app_name">TheWordLab</string>
+    
+    <!-- Profile Screen -->
+    <string name="welcome">Welcome to the Word Lab!</string>\
+    <string name="display_name">Enter a display name to get started:</string>
+    <string name="btncontinue">Continue</string>
+
+    <!-- Main Menu Screen -->
+    <string name="welcomeNew">Welcome to the Word Lab, </string>
+    <string name="welcomeBack">Welcome back to the Word Lab, </string>
+    <string name="choose">Choose a game to play</string>
+    <string name="wordleBtn">Wordle</string>
+    <string name="hangmanBtn">Hangman</string>
+    <string name="wordSearchBtn">Word Search</string>
+    <string name="prefBtn">Preferences</string>
+    <string name="highscoreBtn">HighScores</string>
 
     <!-- Wordle screen -->
     <string name="wordle_title">Guess the 5 letter word</string>
