@@ -1,7 +1,7 @@
 <resources>
     <!-- Main Title -->
     <string name="app_name">TheWordLab</string>
-    
+
     <!-- Profile Screen -->
     <string name="welcome">Welcome to the Word Lab!</string>\
     <string name="display_name">Enter a display name to get started:</string>

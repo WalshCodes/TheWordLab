@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
 
     TextView welcome;
-    Button wordle, hangman, wordSearch, prefs, highscore;
+    Button wordle, hangman, wordSearch, preference, highscore;
     public static final String FILE_NAME = "prefs_file";
 
 
@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
         wordle = findViewById(R.id.wordle);
         hangman = findViewById(R.id.hangman);
         wordSearch = findViewById(R.id.wordSearch);
-        prefs = findViewById(R.id.prefs);
+        preference = findViewById(R.id.prefs);
         highscore = findViewById(R.id.personalBest);
 
 
@@ -70,6 +70,15 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent i = new Intent(MainActivity.this, HighscoreActivity.class);
+                startActivity(i);
+                finish();
+            }
+        });
+
+        preference.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(MainActivity.this, PreferenceActivity.class);
                 startActivity(i);
                 finish();
             }
