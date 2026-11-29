@@ -1,31 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp"
+    android:paddingTop="48dp"
     tools:context=".ProfileActivity">
+
     <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:id="@+id/imgLogo"
+        android:layout_width="160dp"
+        android:layout_height="100dp"
+        android:background="#B0B0B4"
+        android:contentDescription="@string/logo_desc"
+        android:scaleType="centerInside" />
+
     <TextView
+        android:id="@+id/tvWelcome"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/welcome"/>
+        android:layout_marginTop="32dp"
+        android:text="@string/welcome"
+        android:textSize="24sp"
+        android:textColor="@android:color/black" />
+
     <TextView
+        android:id="@+id/tvPrompt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/display_name"/>
+        android:layout_marginTop="40dp"
+        android:text="@string/enter_name_prompt"
+        android:textSize="18sp"
+        android:textColor="@android:color/black" />
+
+    <TextView
+        android:id="@+id/tvDisplayNameLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:labelFor="@id/displayName"
+        android:text="@string/display_name"
+        android:textSize="12sp"
+        android:textColor="@android:color/black" />
+
     <EditText
         android:id="@+id/displayName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp" />
+
     <Button
         android:id="@+id/btnContinue"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/btncontinue"/>
+        android:layout_marginTop="40dp"
+        android:text="@string/btncontinue"
+        android:textSize="18sp" />
 
 </LinearLayout>

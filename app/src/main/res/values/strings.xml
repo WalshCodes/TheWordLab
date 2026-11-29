@@ -4,8 +4,11 @@
 
     <!-- Profile Screen -->
     <string name="welcome">Welcome to the Word Lab!</string>\
-    <string name="display_name">Enter a display name to get started:</string>
+    <string name="display_name">Display name</string>
     <string name="btncontinue">Continue</string>
+    <string name="enter_name_prompt">Enter a display name to get started:</string>
+    <string name="name_error">Error: Please enter a name</string>
+    <string name="logo_desc">The Word Lab logo</string>
 
     <!-- Main Menu Screen -->
     <string name="welcomeNew">Welcome to the Word Lab, </string>
