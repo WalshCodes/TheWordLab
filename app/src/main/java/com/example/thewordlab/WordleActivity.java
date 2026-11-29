@@ -97,12 +97,12 @@ public class WordleActivity extends AppCompatActivity {
                         for (int i = 0; i < game.WORD_LENGTH; i++) {
                             rows[guessCount][i].setText(String.valueOf(guess.charAt(i)));
                         }
-                        final int row = guessCount;   // lock in the row before guessCount changes
+                        final int row = guessCount;
 
                         for (int i = 0; i < game.WORD_LENGTH; i++) {
                             final View tile = rows[row][i];
 
-                            // pick the colour now (same logic you already had)
+                            // pick the colour now
                             final int backgroundColor;
                             if (result[i] == game.CORRECT) {
                                 backgroundColor = R.drawable.cell_correct;

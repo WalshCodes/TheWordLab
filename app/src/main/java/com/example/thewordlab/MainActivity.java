@@ -41,10 +41,10 @@ public class MainActivity extends AppCompatActivity {
 
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
-        if(prefs.contains("name") && !prefs.getBoolean("firstTimeFlag", true)){
-            welcome.setText(String.valueOf(R.string.welcomeBack) + prefs.getString("name",""));
+        if(prefs.contains("displayName") && !prefs.getBoolean("firstTimeFlag", true)){
+            welcome.setText(getString(R.string.welcomeBack) + " " + prefs.getString("displayName",""));
         } else {
-            welcome.setText(String.valueOf(R.string.welcomeNew) + prefs.getString("name",""));
+            welcome.setText(getString(R.string.welcomeNew) + " " + prefs.getString("displayName",""));
             editor.putBoolean("firstTimeFlag", false).apply();
         }
 
