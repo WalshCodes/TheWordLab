@@ -12,4 +12,16 @@
         <item name="android:textAllCaps">true</item>
         <item name="android:background">@drawable/cell_border</item>
     </style>
+
+    //Styling for Word Search
+    <style name="searchCell">
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:background">@drawable/cell_border</item>
+    </style>
 </resources>

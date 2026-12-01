@@ -41,7 +41,7 @@
                 style="@style/WordleCell" />
             <TextView
                 android:id="@+id/first3"
-                style="@style/WordleCell" />
+                style="@style/WordleCell"/>
             <TextView
                 android:id="@+id/first4"
                 style="@style/WordleCell" />
