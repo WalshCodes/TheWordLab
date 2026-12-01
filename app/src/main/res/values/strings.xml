@@ -33,6 +33,7 @@
 
     <!-- Hangman Screen -->
     <string name="hangman_title">Guess the 6 letter word</string>
+    <string name="placeholder"> </string>
 
     <!-- Results screen -->
     <string name="result_solved">You solved it!</string>
