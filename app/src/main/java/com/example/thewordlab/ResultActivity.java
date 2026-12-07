@@ -1,6 +1,7 @@
 package com.example.thewordlab;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -15,6 +16,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 public class ResultActivity extends AppCompatActivity {
 
+    public static final String FILE_NAME = "prefs_file";
+    public static final String WORDLE_HIGHSCORE = "WORDLE_HIGHSCORE";
     TextView solvedIt, revealWord, totalGuesses, personalBest, newPB;
     Button playAgain, mainMenu;
     boolean solved;
@@ -44,6 +47,35 @@ public class ResultActivity extends AppCompatActivity {
         guesses = i.getIntExtra("guesses", 0);
         word = i.getStringExtra("word");
         game = i.getIntExtra("game", 0);
+
+        SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
+
+        if (game == 1) {
+            boolean hasBest = prefs.contains(WORDLE_HIGHSCORE);
+            int oldBest = prefs.getInt(WORDLE_HIGHSCORE, 5);
+            boolean isNewPB = solved && guesses < oldBest;
+
+            if (isNewPB) {
+                prefs.edit().putInt(WORDLE_HIGHSCORE, guesses).apply();
+                newPB.setText("New personal best!");
+                newPB.setVisibility(View.VISIBLE);
+            } else {
+                newPB.setVisibility(View.GONE);
+            }
+
+            int best;
+            if (isNewPB) {
+                best = guesses;
+            } else {
+                best = oldBest;
+            }
+
+            if (isNewPB || hasBest) {
+                personalBest.setText("Personal best: " + best + " guesses");
+            } else {
+                personalBest.setText("Personal best: none yet");
+            }
+        }
 
         if(solved){
             solvedIt.setText(R.string.result_solved);
