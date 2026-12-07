@@ -15,7 +15,7 @@
         android:id="@+id/imgLogo"
         android:layout_width="160dp"
         android:layout_height="100dp"
-        android:background="#B0B0B4"
+        android:src="@drawable/wordlablogo2"
         android:contentDescription="@string/logo_desc"
         android:scaleType="centerInside" />
 
