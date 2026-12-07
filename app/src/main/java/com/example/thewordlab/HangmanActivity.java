@@ -6,6 +6,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -15,10 +16,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class HangmanActivity extends AppCompatActivity {
 TextView lGuessed;
-EditText guess;
+EditText guessInput;
 ImageView hangmanIV;
 Button submit, mainMenu;
 TextView[] word;
+String[] letters, guessed;
+boolean inWord;
+int guessCount, lives;
 private static final String testWord = "TEMPLE";
 private String solution = "";
     @Override
@@ -38,23 +42,64 @@ private String solution = "";
         word[3] = findViewById(R.id.letter4);
         word[4] = findViewById(R.id.letter5);
         word[5] = findViewById(R.id.letter6);
+
+        letters = new String[6];
+        guessed = new String[26];
+
+        lives = 6;
+        guessCount = 0;
+
         lGuessed = findViewById(R.id.lettersGuessed);
-        guess = findViewById(R.id.guess);
+        guessInput = findViewById(R.id.guess);
         hangmanIV = findViewById(R.id.hangmanIV);
         submit = findViewById(R.id.submit);
         mainMenu = findViewById(R.id.mainMenu);
         //Preset word for testing
         solution = testWord.toLowerCase();
 
-        //for (int i =0; i < solution.length(); i++){
-        //    word[i].setText(solution.charAt(i));
-        //}
+        for (int i =0; i < solution.length(); i++){
+            letters[i] = String.valueOf(solution.charAt(i));
+            word[i].setText("_");
+        }
+
         submit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                String guess = guessInput.getText().toString().toLowerCase();
+                if(validate(guess)==1){
+                    Toast.makeText(HangmanActivity.this, "Please enter a letter", Toast.LENGTH_SHORT).show();
+                    guessInput.setText("");
+                } else if(validate(guess)==2){
+                    Toast.makeText(HangmanActivity.this, "You've already guessed that letter", Toast.LENGTH_SHORT).show();
+                    guessInput.setText("");
+                } else {
+                    guessed[guessCount] = guess;
+                    guessCount++;
+                    inWord = false;
+                    for (int i =0; i < solution.length(); i++){
+                        if(letters[i].equalsIgnoreCase(guess)){
+                            word[i].setText(guess);
+                            inWord = true;
+                        }
+                    }
+                    if(!inWord){
+                        lives--;
+                    }
+                    guessInput.setText("");
+                }
             }
         });
-
+    }
+    public int validate(String guess){
+        for (int i = 0; i < guessed.length; i++){
+            if (guess.isEmpty()){
+                return 1;
+            } else if (!(guessed[i] == null)) {
+                if (guessed[i].equalsIgnoreCase(guess)) {
+                    return 2;
+                }
+            }
+        }
+        return 3;
     }
 }
