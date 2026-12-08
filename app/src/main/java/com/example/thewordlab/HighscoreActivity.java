@@ -42,16 +42,26 @@ public class HighscoreActivity extends AppCompatActivity {
         
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
-        wordleHscore.setText(String.valueOf(prefs.getInt(WORDLE_HIGHSCORE, 0)));
+        if (prefs.contains(WORDLE_HIGHSCORE)) {
+            wordleHscore.setText(prefs.getInt(WORDLE_HIGHSCORE, 0) + " guesses");
+        } else {
+            wordleHscore.setText("No highscore set");
+        }
+
         hangmanHscore.setText(String.valueOf(prefs.getInt(HANGMAN_HIGHSCORE, 0)));
+        if (prefs.contains(HANGMAN_HIGHSCORE)) {
+            wordleHscore.setText(prefs.getInt(HANGMAN_HIGHSCORE, 0) + " guesses");
+        } else {
+            wordleHscore.setText("No highscore set");
+        }
+
         wSearchHscore.setText(String.valueOf(prefs.getInt(WSEARCH_HIGHSCORE, 0)));
 
         wordleReset.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                editor.putInt(WORDLE_HIGHSCORE, 0);
-                editor.apply();
-                wordleHscore.setText(String.valueOf(prefs.getInt(WORDLE_HIGHSCORE, 0)));
+                editor.remove(WORDLE_HIGHSCORE).apply();
+                wordleHscore.setText("No highscore set");
             }
         });
 

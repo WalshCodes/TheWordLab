@@ -12,6 +12,14 @@
     android:paddingBottom="32dp"
     tools:context=".MainActivity">
 
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="160dp"
+        android:layout_height="100dp"
+        android:src="@drawable/wordlablogo2"
+        android:contentDescription="@string/logo_desc"
+        android:scaleType="centerInside" />
+
     <TextView
         android:id="@+id/welcomeBack"
         android:layout_width="wrap_content"
@@ -57,7 +65,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingTop="200dp">
+        android:paddingTop="120dp">
 
         <Button
             android:id="@+id/personalBest"
