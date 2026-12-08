@@ -49,6 +49,12 @@ public class HighscoreActivity extends AppCompatActivity {
         }
 
         hangmanHscore.setText(String.valueOf(prefs.getInt(HANGMAN_HIGHSCORE, 0)));
+        if (prefs.contains(HANGMAN_HIGHSCORE)) {
+            wordleHscore.setText(prefs.getInt(HANGMAN_HIGHSCORE, 0) + " guesses");
+        } else {
+            wordleHscore.setText("No highscore set");
+        }
+
         wSearchHscore.setText(String.valueOf(prefs.getInt(WSEARCH_HIGHSCORE, 0)));
 
         wordleReset.setOnClickListener(new View.OnClickListener() {
