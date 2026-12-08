@@ -1,5 +1,6 @@
 package com.example.thewordlab;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -21,7 +22,7 @@ ImageView hangmanIV;
 Button submit, mainMenu;
 TextView[] word;
 String[] letters, guessed;
-boolean inWord;
+boolean inWord, win;
 int guessCount, lives;
 private static final String testWord = "TEMPLE";
 private String solution = "";
@@ -30,6 +31,7 @@ private String solution = "";
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_hangman);
+        HangmanRepository.wordLists(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -76,14 +78,38 @@ private String solution = "";
                     guessed[guessCount] = guess;
                     guessCount++;
                     inWord = false;
+                    win = false;
                     for (int i =0; i < solution.length(); i++){
                         if(letters[i].equalsIgnoreCase(guess)){
                             word[i].setText(guess);
                             inWord = true;
+                            win = true;
+                            for (int x =0; x < solution.length(); x++){
+                                if (letters[x].equalsIgnoreCase("_")){
+                                    win = false;
+                                }
+                            }
                         }
                     }
                     if(!inWord){
                         lives--;
+                        if(lives==0){
+                            Intent resultActivity = new Intent(HangmanActivity.this, ResultActivity.class);
+                            resultActivity.putExtra("solved", win);
+                            resultActivity.putExtra("guesses", guessCount);
+                            resultActivity.putExtra("word", solution);
+                            resultActivity.putExtra("game", 2);
+                            startActivity(resultActivity);
+                            finish();
+                        }
+                    } else if (win) {
+                        Intent resultActivity = new Intent(HangmanActivity.this, ResultActivity.class);
+                        resultActivity.putExtra("solved", win);
+                        resultActivity.putExtra("guesses", guessCount);
+                        resultActivity.putExtra("word", solution);
+                        resultActivity.putExtra("game", 2);
+                        startActivity(resultActivity);
+                        finish();
                     }
                     guessInput.setText("");
                 }
