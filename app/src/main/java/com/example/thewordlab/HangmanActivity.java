@@ -58,6 +58,7 @@ private String solution = "";
         mainMenu = findViewById(R.id.mainMenu);
         //Preset word for testing
         solution = testWord.toLowerCase();
+        //solution = HangmanRepository.randomAnswer();
 
         for (int i =0; i < solution.length(); i++){
             letters[i] = String.valueOf(solution.charAt(i));
@@ -85,9 +86,18 @@ private String solution = "";
                             inWord = true;
                             win = true;
                             for (int x =0; x < solution.length(); x++){
-                                if (letters[x].equalsIgnoreCase("_")){
+                                if (word[x].getText().toString().equals("_")){
                                     win = false;
                                 }
+                            }
+                            if (win) {
+                                Intent resultActivity = new Intent(HangmanActivity.this, ResultActivity.class);
+                                resultActivity.putExtra("solved", win);
+                                resultActivity.putExtra("guesses", guessCount);
+                                resultActivity.putExtra("word", solution);
+                                resultActivity.putExtra("game", 2);
+                                startActivity(resultActivity);
+                                finish();
                             }
                         }
                     }
@@ -102,17 +112,26 @@ private String solution = "";
                             startActivity(resultActivity);
                             finish();
                         }
-                    } else if (win) {
-                        Intent resultActivity = new Intent(HangmanActivity.this, ResultActivity.class);
-                        resultActivity.putExtra("solved", win);
-                        resultActivity.putExtra("guesses", guessCount);
-                        resultActivity.putExtra("word", solution);
-                        resultActivity.putExtra("game", 2);
-                        startActivity(resultActivity);
-                        finish();
+                    }
+                    lGuessed.setText("");
+                    String lguess = "";
+                    for (int i = 0; i < guessed.length; i++){
+                        if (!(guessed[i] == null)){
+                            lGuessed.setText(lguess + guessed[i].toUpperCase() + " ");
+                            lguess = lGuessed.getText().toString().toUpperCase();
+                        }
                     }
                     guessInput.setText("");
                 }
+            }
+        });
+
+        mainMenu.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(HangmanActivity.this, MainActivity.class);
+                startActivity(i);
+                finish();
             }
         });
     }
