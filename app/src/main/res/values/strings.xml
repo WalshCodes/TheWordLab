@@ -36,6 +36,8 @@
 
     <!-- Search Screen -->
     <string name="search_title">Find every word</string>
+    <string name="search_hint">Guess a word</string>
+    <string name="guessCount">Guess Count: </string>
 
     <!-- Results screen -->
     <string name="result_solved">You solved it!</string>
