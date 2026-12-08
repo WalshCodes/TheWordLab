@@ -64,15 +64,8 @@ public class ResultActivity extends AppCompatActivity {
                 newPB.setVisibility(View.GONE);
             }
 
-            int best;
-            if (isNewPB) {
-                best = guesses;
-            } else {
-                best = oldBest;
-            }
-
             if (isNewPB || hasBest) {
-                personalBest.setText("Personal best: " + best + " guesses");
+                personalBest.setText("Personal best: " + oldBest + " guesses");
             } else {
                 personalBest.setText("Personal best: none yet");
             }
@@ -89,15 +82,8 @@ public class ResultActivity extends AppCompatActivity {
                 newPB.setVisibility(View.GONE);
             }
 
-            int best;
-            if (isNewPB) {
-                best = guesses;
-            } else {
-                best = oldBest;
-            }
-
             if (isNewPB || hasBest) {
-                personalBest.setText("Personal best: " + best + " guesses");
+                personalBest.setText("Personal best: " + oldBest + " guesses");
             } else {
                 personalBest.setText("Personal best: none yet");
             }

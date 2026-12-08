@@ -39,20 +39,20 @@ public class HighscoreActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        
+
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
         if (prefs.contains(WORDLE_HIGHSCORE)) {
-            wordleHscore.setText(prefs.getInt(WORDLE_HIGHSCORE, 0) + " guesses");
+            wordleHscore.setText(prefs.getInt(WORDLE_HIGHSCORE, 5) + " guesses");
         } else {
             wordleHscore.setText("No highscore set");
         }
 
         hangmanHscore.setText(String.valueOf(prefs.getInt(HANGMAN_HIGHSCORE, 0)));
         if (prefs.contains(HANGMAN_HIGHSCORE)) {
-            wordleHscore.setText(prefs.getInt(HANGMAN_HIGHSCORE, 0) + " guesses");
+            hangmanHscore.setText(prefs.getInt(HANGMAN_HIGHSCORE, 0) + " guesses");
         } else {
-            wordleHscore.setText("No highscore set");
+            hangmanHscore.setText("No highscore set");
         }
 
         wSearchHscore.setText(String.valueOf(prefs.getInt(WSEARCH_HIGHSCORE, 0)));
