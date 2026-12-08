@@ -44,7 +44,20 @@ public class SearchActivity extends AppCompatActivity {
     private static final Puzzle[] PUZZLES = {
             new Puzzle("STARE", "STARE", "SEAT", "TEAR", "ART", "EAT", "SAT"),
             new Puzzle("PLANE", "PLANE", "LEAN", "PLAN", "PEA", "PAN", "ALE"),
-            new Puzzle("BRAIN", "BRAIN", "RAIN", "BARN", "BAR", "AIR", "RIB")
+            new Puzzle("BRAIN", "BRAIN", "RAIN", "BARN", "BAR", "AIR", "RIB"),
+            new Puzzle("PLANT", "PLANT", "PLAN", "PANT", "ANT", "TAP", "PAL"),
+            new Puzzle("HOUSE", "HOUSE", "HOSE", "SHOE", "HUE", "USE", "SUE"),
+            new Puzzle("CRANE", "CRANE", "CARE", "NEAR", "ARC", "CAN", "ERA"),
+            new Puzzle("MOUSE", "MOUSE", "SOME", "MUSE", "SUM", "USE", "EMU"),
+            new Puzzle("BREAD", "BREAD", "BEAD", "DEAR", "BAD", "RED", "ARE"),
+            new Puzzle("CHAIR", "CHAIR", "HAIR", "CHAR", "AIR", "ARC", "CAR"),
+            new Puzzle("SMILE", "SMILE", "SLIM", "LIME", "ELM", "LIE", "ISM"),
+            new Puzzle("GRAPE", "GRAPE", "PEAR", "GAPE", "APE", "RAG", "PEG"),
+            new Puzzle("STONE", "STONE", "NOTE", "TONS", "SON", "TOE", "NET"),
+            new Puzzle("WORLD", "WORLD", "WORD", "LORD", "OWL", "ROW", "OLD"),
+            new Puzzle("FLAME", "FLAME", "FAME", "MALE", "ELF", "ALE", "ELM"),
+            new Puzzle("DREAM", "DREAM", "DARE", "MADE", "ARM", "RED", "MAD"),
+            new Puzzle("CLOUD", "CLOUD", "COLD", "LOUD", "OLD", "COD", "DUO")
     };
 
     private char[] letters;
@@ -196,7 +209,6 @@ public class SearchActivity extends AppCompatActivity {
             }
         }
         Toast.makeText(this, "Not one of the hidden words.", Toast.LENGTH_SHORT).show();
-        guesses--;
         input.setText("");
 
     }
@@ -223,5 +235,4 @@ public class SearchActivity extends AppCompatActivity {
             row[i].setText(String.valueOf(word.charAt(i)));
         }
     }
-
 }
