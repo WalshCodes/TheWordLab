@@ -66,6 +66,15 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        wordSearch.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(MainActivity.this, SearchActivity.class);
+                startActivity(i);
+                finish();
+            }
+        });
+
         highscore.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
