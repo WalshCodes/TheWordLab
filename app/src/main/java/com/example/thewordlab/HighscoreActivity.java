@@ -19,6 +19,9 @@ public class HighscoreActivity extends AppCompatActivity {
     public static final String WORDLE_HIGHSCORE = "WORDLE_HIGHSCORE";
     public static final String HANGMAN_HIGHSCORE = "HANGMAN_HIGHSCORE";
     public static final String WSEARCH_HIGHSCORE = "WSEARCH_HIGHSCORE";
+    public static final String WORDLE_GAMES = "WORDLE_GAMES";
+    public static final String HANGMAN_GAMES = "HANGMAN_GAMES";
+    public static final String WSEARCH_GAMES = "WSEARCH_GAMES";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,62 +29,38 @@ public class HighscoreActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_highscore);
 
-        Button wordleReset = findViewById(R.id.wordle_reset_button);
-        Button hangmanReset = findViewById(R.id.hangman_reset_button);
-        Button wSearchReset = findViewById(R.id.wsearch_reset_button);
         Button mainMenu = findViewById(R.id.main_menu_button);
+        TextView title = findViewById(R.id.highscore_title);
         TextView wordleHscore = findViewById(R.id.wordle_highscore);
         TextView hangmanHscore = findViewById(R.id.hangman_highscore);
         TextView wSearchHscore = findViewById(R.id.wsearch_highscore);
+        TextView wordleGames = findViewById(R.id.wordle_games);
+        TextView hangmanGames = findViewById(R.id.hangman_games);
+        TextView wordSGames = findViewById(R.id.wsearch_games);
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        
+
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
-        if (prefs.contains(WORDLE_HIGHSCORE)) {
-            wordleHscore.setText(prefs.getInt(WORDLE_HIGHSCORE, 0) + " guesses");
+
+        String name = prefs.getString("displayName", "");
+        if (name.isEmpty()) {
+            title.setText(getString(R.string.best_results));
         } else {
-            wordleHscore.setText("No highscore set");
+            title.setText(name + " " + getString(R.string.best_results));
         }
 
-        hangmanHscore.setText(String.valueOf(prefs.getInt(HANGMAN_HIGHSCORE, 0)));
-        if (prefs.contains(HANGMAN_HIGHSCORE)) {
-            wordleHscore.setText(prefs.getInt(HANGMAN_HIGHSCORE, 0) + " guesses");
-        } else {
-            wordleHscore.setText("No highscore set");
-        }
+        wordleHscore.setText(getString(R.string.wordle_label) + " " + scoreText(WORDLE_HIGHSCORE));
+        hangmanHscore.setText(getString(R.string.hangman_label) + " " + scoreText(HANGMAN_HIGHSCORE));
+        wSearchHscore.setText(getString(R.string.wsearch_label) + " " + scoreText(WSEARCH_HIGHSCORE));
 
-        wSearchHscore.setText(String.valueOf(prefs.getInt(WSEARCH_HIGHSCORE, 0)));
-
-        wordleReset.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                editor.remove(WORDLE_HIGHSCORE).apply();
-                wordleHscore.setText("No highscore set");
-            }
-        });
-
-        hangmanReset.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                editor.putInt(HANGMAN_HIGHSCORE, 0);
-                editor.apply();
-                hangmanHscore.setText(String.valueOf(prefs.getInt(HANGMAN_HIGHSCORE, 0)));
-            }
-        });
-
-        wSearchReset.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                editor.putInt(WSEARCH_HIGHSCORE, 0);
-                editor.apply();
-                wSearchHscore.setText(String.valueOf(prefs.getInt(WSEARCH_HIGHSCORE, 0)));
-            }
-        });
+        wordleGames.setText(getString(R.string.games_played) + " " + prefs.getInt(WORDLE_GAMES, 0));
+        hangmanGames.setText(getString(R.string.games_played) + " " + prefs.getInt(HANGMAN_GAMES, 0));
+        wordSGames.setText(getString(R.string.games_played) + " " + prefs.getInt(WSEARCH_GAMES, 0));
 
         mainMenu.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -91,5 +70,13 @@ public class HighscoreActivity extends AppCompatActivity {
                 finish();
             }
         });
+
+    }
+    private String scoreText(String key) {
+        SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
+        if (prefs.contains(key)) {
+            return prefs.getInt(key, 0) + " " + getString(R.string.guesses_label);
+        }
+        return getString(R.string.no_score);
     }
 }

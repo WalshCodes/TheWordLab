@@ -24,4 +24,5 @@
         <item name="android:textAllCaps">true</item>
         <item name="android:background">@drawable/cell_border</item>
     </style>
+
 </resources>

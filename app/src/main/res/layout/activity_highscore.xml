@@ -4,133 +4,107 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:gravity="center"
     android:orientation="vertical"
-    android:padding="24dp"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:layout_marginTop="80dp"
     tools:context=".HighscoreActivity">
+
+
 
     <TextView
         android:id="@+id/highscore_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
+        android:layout_marginBottom="24dp"
         android:gravity="center"
-        android:text="@string/highscore_title"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        android:textSize="24sp"
+        tools:text="Luke Best Results:" />
 
+    <!-- Wordle card -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
-        android:orientation="vertical">
+        android:layout_marginBottom="16dp"
+        android:layout_marginTop="40sp"
+        android:background="#B4B5B9"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="12dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/wordle_highscore"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:textSize="16sp"
+            tools:text="Wordle: 0 guesses" />
 
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/wordle_highscore_title"
-                android:textSize="18sp" />
-
-            <TextView
-                android:id="@+id/wordle_highscore"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/wordle_highscore"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/wordle_reset_button"
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/wordle_games"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/wordle_reset" />
+            android:textSize="16sp"
+            tools:text="Games played: 0" />
     </LinearLayout>
 
+    <!-- Hangman card -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
-        android:orientation="vertical">
+        android:layout_marginBottom="16dp"
+        android:background="#B4B5B9"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="12dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/hangman_highscore"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:textSize="16sp"
+            tools:text="Hangman: 0 guesses" />
 
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/hangman_highscore_title"
-                android:textSize="18sp" />
-
-            <TextView
-                android:id="@+id/hangman_highscore"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/hangman_highscore"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/hangman_reset_button"
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/hangman_games"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/hangman_reset" />
+            android:textSize="16sp"
+            tools:text="Games played: 0" />
     </LinearLayout>
 
+    <!-- Word Search card -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
-        android:orientation="vertical">
+        android:layout_marginBottom="16dp"
+        android:background="#B4B5B9"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="12dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/wsearch_highscore"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:textSize="16sp"
+            tools:text="Word Search: 0 guesses" />
 
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/wsearch_highscore_title"
-                android:textSize="18sp" />
-
-            <TextView
-                android:id="@+id/wsearch_highscore"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/wsearch_highscore"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/wsearch_reset_button"
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/wsearch_games"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/wsearch_reset" />
+            android:textSize="16sp"
+            tools:text="Games played: 0" />
     </LinearLayout>
 
     <Button
         android:id="@+id/main_menu_button"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="200dp"
-        android:text="@string/main_menu" />
+        android:layout_height="64dp"
+        android:layout_marginTop="150dp"
+        android:layout_marginBottom="48dp"
+        android:text="@string/main_menu"
+        android:textSize="20sp" />
 
 </LinearLayout>
