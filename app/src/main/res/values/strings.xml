@@ -64,4 +64,13 @@
     <string name="no_score">No score yet</string>
     <string name="games_played">Games played:</string>
 
+    <!-- Preferences screen -->
+    <string name="theme_title">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="reset_title">Reset Personal best</string>
+    <string name="wordle_reset">Reset Wordle best</string>
+    <string name="hangman_reset">Reset Hangman best</string>
+    <string name="wsearch_reset">Reset Word Search best</string>
+
 </resources>
