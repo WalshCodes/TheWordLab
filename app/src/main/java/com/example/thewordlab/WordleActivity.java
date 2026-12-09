@@ -18,7 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class WordleActivity extends AppCompatActivity {
 
     public static final String FILE_NAME = "prefs_file";
-    public static final String WORDLE_HIGHSCORE = "WORDLE_HIGHSCORE";
+    public static final String WORDLE_GAMES = "WORDLE_GAMES";
     EditText guessInput;
     Button submitButton, mainMenuButton;
     TextView guessesRemainingText;
@@ -76,6 +76,8 @@ public class WordleActivity extends AppCompatActivity {
         row5[4] = findViewById(R.id.fifth5);
         rows = new TextView[][]{row1, row2, row3, row4, row5};
 
+        SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
         game = new WordleGame();
 
         mainMenuButton.setOnClickListener(new View.OnClickListener() {
@@ -152,6 +154,8 @@ public class WordleActivity extends AppCompatActivity {
                         Toast.makeText(WordleActivity.this, "Please enter a valid english word for your guess.", Toast.LENGTH_SHORT).show();
                     }
                     if(game.isOver()){
+                        int games = prefs.getInt(WORDLE_GAMES, 0) + 1;
+                        editor.putInt(WORDLE_GAMES, games).apply();
                         Intent resultActivity = new Intent(WordleActivity.this, ResultActivity.class);
                         resultActivity.putExtra("solved", game.isWon());
                         resultActivity.putExtra("guesses", game.getGuessCount());
