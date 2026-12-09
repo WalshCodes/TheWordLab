@@ -74,7 +74,7 @@ public class HighscoreActivity extends AppCompatActivity {
     }
     private String scoreText(String key) {
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
-        if (prefs.contains(key) || prefs.getInt(key, 0) != 0) {
+        if (prefs.contains(key) && prefs.getInt(key, 0) != 0) {
             return prefs.getInt(key, 0) + " " + getString(R.string.guesses_label);
         }
         return getString(R.string.no_score);
