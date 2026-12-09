@@ -19,6 +19,7 @@ public class ResultActivity extends AppCompatActivity {
     public static final String FILE_NAME = "prefs_file";
     public static final String WORDLE_HIGHSCORE = "WORDLE_HIGHSCORE";
     public static final String HANGMAN_HIGHSCORE = "HANGMAN_HIGHSCORE";
+    public static final String SEARCH_HIGHSCORE = "SEARCH_HIGHSCORE";
     TextView solvedIt, revealWord, totalGuesses, personalBest, newPB;
     Button playAgain, mainMenu;
     boolean solved;
@@ -87,6 +88,18 @@ public class ResultActivity extends AppCompatActivity {
             } else {
                 personalBest.setText("Personal best: none yet");
             }
+        } else if (game == 3) {
+            boolean hasBest = prefs.contains(SEARCH_HIGHSCORE);
+            int oldBest = prefs.getInt(SEARCH_HIGHSCORE, 20);
+            boolean isNewPB = solved && guesses < oldBest;
+
+            if (isNewPB) {
+                prefs.edit().putInt(SEARCH_HIGHSCORE, guesses).apply();
+                newPB.setText("New personal best!");
+                newPB.setVisibility(View.VISIBLE);
+            } else {
+                newPB.setVisibility(View.GONE);
+            }
         }
 
         if(solved){
@@ -109,9 +122,11 @@ public class ResultActivity extends AppCompatActivity {
                     Intent hangman = new Intent(ResultActivity.this, HangmanActivity.class);
                     startActivity(hangman);
                     finish();
+                } else if (game == 3){
+                    Intent search = new Intent(ResultActivity.this, SearchActivity.class);
+                    startActivity(search);
+                    finish();
                 }
-
-
             }
         });
 

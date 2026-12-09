@@ -40,7 +40,6 @@ public class SearchActivity extends AppCompatActivity {
         }
     }
 
-    // Word lengths must be 5, 4, 4, 3, 3, 3 to match the grid rows
     private static final Puzzle[] PUZZLES = {
             new Puzzle("STARE", "STARE", "SEAT", "TEAR", "ART", "EAT", "SAT"),
             new Puzzle("PLANE", "PLANE", "LEAN", "PLAN", "PEA", "PAN", "ALE"),
