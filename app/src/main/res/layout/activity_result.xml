@@ -61,12 +61,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
-        android:text="@string/play_again" />
+        android:text="@string/play_again"
+        style="@style/button"/>
 
     <Button
         android:id="@+id/mainMenu"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="@string/main_menu" />
+        android:text="@string/main_menu"
+        style="@style/button"/>
 </LinearLayout>

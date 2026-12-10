@@ -49,7 +49,8 @@
             android:layout_height="64dp"
             android:layout_marginTop="32dp"
             android:text="@string/wordleBtn"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            style="@style/button"/>
 
         <Button
             android:id="@+id/hangman"
@@ -57,7 +58,8 @@
             android:layout_height="64dp"
             android:layout_marginTop="48dp"
             android:text="@string/hangmanBtn"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            style="@style/button"/>
 
         <Button
             android:id="@+id/wordSearch"
@@ -65,7 +67,8 @@
             android:layout_height="64dp"
             android:layout_marginTop="48dp"
             android:text="@string/wordSearchBtn"
-            android:textSize="18sp" />
+            android:textSize="18sp"
+            style="@style/button"/>
     </LinearLayout>
 
     <LinearLayout
@@ -79,7 +82,8 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:text="@string/highscoreBtn" />
+            android:text="@string/highscoreBtn"
+            style="@style/button"/>
 
         <Button
             android:id="@+id/prefs"
@@ -87,7 +91,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:text="@string/prefBtn" />
+            android:text="@string/prefBtn"
+            style="@style/button"/>
     </LinearLayout>
 
 </LinearLayout>
