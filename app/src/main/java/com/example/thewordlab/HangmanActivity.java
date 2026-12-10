@@ -3,6 +3,7 @@ package com.example.thewordlab;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -104,7 +105,7 @@ private String solution = "";
                     win = false;
                     for (int i =0; i < solution.length(); i++){
                         if(letters[i].equalsIgnoreCase(guess)){
-                            word[i].setText(guess);
+                            word[i].setText(guess.toUpperCase());
                             inWord = true;
                             win = true;
                             for (int x =0; x < solution.length(); x++){
@@ -125,7 +126,18 @@ private String solution = "";
                     }
                     if(!inWord){
                         lives--;
-                        if(lives==0){
+                        if(lives==5){
+                            hangmanIV.setImageResource(R.drawable.hangman2);
+                        } else if(lives==4){
+                            hangmanIV.setImageResource(R.drawable.hangman3);
+                        } else if(lives==3){
+                            hangmanIV.setImageResource(R.drawable.hangman4);
+                        } else if(lives==2){
+                            hangmanIV.setImageResource(R.drawable.hangman5);
+                        } else if(lives==1){
+                            hangmanIV.setImageResource(R.drawable.hangman6);
+                        } else if(lives==0){
+                            hangmanIV.setImageResource(R.drawable.hangman7);
                             Intent resultActivity = new Intent(HangmanActivity.this, ResultActivity.class);
                             resultActivity.putExtra("solved", win);
                             resultActivity.putExtra("guesses", guessCount);

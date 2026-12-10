@@ -48,6 +48,7 @@ public class ProfileActivity extends AppCompatActivity {
             tv1.setTextColor(Color.WHITE);
             tv2.setTextColor(Color.WHITE);
             tv3.setTextColor(Color.WHITE);
+            displayName.setTextColor(Color.WHITE);
         }
 
         proceed.setOnClickListener(new View.OnClickListener() {
