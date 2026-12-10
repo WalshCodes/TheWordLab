@@ -65,13 +65,13 @@ public class ResultActivity extends AppCompatActivity {
             int played = prefs.getInt(WORDLE_GAMES, 0);
             editor.putInt(WORDLE_GAMES, played + 1).apply();
         } else if (game == 2) {
-            int played = prefs.getInt(WORDLE_GAMES, 0);
-            editor.putInt(WORDLE_GAMES, played + 1).apply();
+            int played = prefs.getInt(HANGMAN_GAMES, 0);
+            editor.putInt(HANGMAN_GAMES, played + 1).apply();
         } else if (game == 3) {
-            int played = prefs.getInt(WORDLE_GAMES, 0);
-            editor.putInt(WORDLE_GAMES, played + 1).apply();
+            int played = prefs.getInt(WSEARCH_GAMES, 0);
+            editor.putInt(WSEARCH_GAMES, played + 1).apply();
         }
-        
+
         if(prefs.getBoolean(DARK_MODE, false)){
             main.setBackgroundResource(R.color.black);
             solvedIt.setTextColor(Color.WHITE);
