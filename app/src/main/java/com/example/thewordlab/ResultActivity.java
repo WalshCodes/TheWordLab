@@ -21,6 +21,9 @@ public class ResultActivity extends AppCompatActivity {
     public static final String WORDLE_HIGHSCORE = "WORDLE_HIGHSCORE";
     public static final String HANGMAN_HIGHSCORE = "HANGMAN_HIGHSCORE";
     public static final String SEARCH_HIGHSCORE = "SEARCH_HIGHSCORE";
+    public static final String WORDLE_GAMES = "WORDLE_GAMES";
+    public static final String HANGMAN_GAMES = "HANGMAN_GAMES";
+    public static final String WSEARCH_GAMES = "WSEARCH_GAMES";
     public static final String DARK_MODE = "DARK_MODE";
     TextView solvedIt, revealWord, totalGuesses, personalBest, newPB;
     Button playAgain, mainMenu;
@@ -54,8 +57,21 @@ public class ResultActivity extends AppCompatActivity {
         word = i.getStringExtra("word");
         game = i.getIntExtra("game", 0);
 
-        SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
 
+        SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+
+        if (game == 1) {
+            int played = prefs.getInt(WORDLE_GAMES, 0);
+            editor.putInt(WORDLE_GAMES, played + 1).apply();
+        } else if (game == 2) {
+            int played = prefs.getInt(WORDLE_GAMES, 0);
+            editor.putInt(WORDLE_GAMES, played + 1).apply();
+        } else if (game == 3) {
+            int played = prefs.getInt(WORDLE_GAMES, 0);
+            editor.putInt(WORDLE_GAMES, played + 1).apply();
+        }
+        
         if(prefs.getBoolean(DARK_MODE, false)){
             main.setBackgroundResource(R.color.black);
             solvedIt.setTextColor(Color.WHITE);
