@@ -3,7 +3,7 @@
     <string name="app_name">TheWordLab</string>
 
     <!-- Profile Screen -->
-    <string name="welcome">Welcome to the Word Lab!</string>\
+    <string name="welcome">Welcome to the Word Lab!</string>
     <string name="display_name">Display name</string>
     <string name="btncontinue">Continue</string>
     <string name="enter_name_prompt">Enter a display name to get started:</string>

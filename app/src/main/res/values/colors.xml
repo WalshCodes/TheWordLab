@@ -6,7 +6,7 @@
     <color name="grey">#808080</color>
 
     <!-- Button Colour -->
-    <color name="button">6CA965</color>
+    <color name="button">#6CA965</color>
 
     <!-- Wordle Colours -->
     <color name="wordle_correct">#6AAA64</color>
