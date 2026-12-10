@@ -70,6 +70,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            style="@style/button"
             android:text="@string/play_again" />
 
         <Button
@@ -77,6 +78,7 @@
             android:layout_weight="1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            style="@style/button"
             android:text="@string/main_menu" />
     </LinearLayout>
 </LinearLayout>
