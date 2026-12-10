@@ -38,19 +38,19 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/first1"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/first2"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/first3"
-                style="@style/WordleCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/first4"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/first5"
-                style="@style/WordleCell" />
+                style="@style/cell" />
         </LinearLayout>
 
         <LinearLayout
@@ -61,19 +61,19 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/second1"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/second2"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/second3"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/second4"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/second5"
-                style="@style/WordleCell" />
+                style="@style/cell" />
         </LinearLayout>
 
         <LinearLayout
@@ -84,19 +84,19 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/third1"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/third2"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/third3"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/third4"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/third5"
-                style="@style/WordleCell" />
+                style="@style/cell" />
         </LinearLayout>
 
         <LinearLayout
@@ -107,19 +107,19 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/fourth1"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/fourth2"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/fourth3"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/fourth4"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/fourth5"
-                style="@style/WordleCell" />
+                style="@style/cell" />
         </LinearLayout>
 
         <LinearLayout
@@ -129,19 +129,19 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/fifth1"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/fifth2"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/fifth3"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/fifth4"
-                style="@style/WordleCell" />
+                style="@style/cell" />
             <TextView
                 android:id="@+id/fifth5"
-                style="@style/WordleCell" />
+                style="@style/cell" />
         </LinearLayout>
 
         <LinearLayout

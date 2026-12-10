@@ -26,19 +26,19 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/one1"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/one2"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/one3"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/one4"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/one5"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
         </LinearLayout>
 
         <LinearLayout
@@ -47,16 +47,16 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/two1"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/two2"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/two3"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/two4"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
         </LinearLayout>
 
         <LinearLayout
@@ -65,16 +65,16 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/three1"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/three2"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/three3"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/three4"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
         </LinearLayout>
 
         <LinearLayout
@@ -83,13 +83,13 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/four1"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/four2"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/four3"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
         </LinearLayout>
 
         <LinearLayout
@@ -98,13 +98,13 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/five1"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/five2"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/five3"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
         </LinearLayout>
 
         <LinearLayout
@@ -113,13 +113,13 @@
             android:orientation="horizontal">
             <TextView
                 android:id="@+id/six1"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/six2"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
             <TextView
                 android:id="@+id/six3"
-                style="@style/searchCell"/>
+                style="@style/cell"/>
         </LinearLayout>
 
         <LinearLayout
@@ -190,6 +190,7 @@
 
             <Button
                 android:id="@+id/submit"
+                style="@style/button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/submit"/>
@@ -198,6 +199,7 @@
 
         <Button
             android:id="@+id/mainMenu"
+            style="@style/button"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="48dp"
