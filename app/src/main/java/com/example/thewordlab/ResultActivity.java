@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.recyclerview.widget.RecyclerView;
 
 public class ResultActivity extends AppCompatActivity {
 
@@ -66,9 +65,9 @@ public class ResultActivity extends AppCompatActivity {
             }
 
             if (isNewPB || hasBest) {
-                personalBest.setText("Personal best: " + oldBest + " guesses");
+                personalBest.setText("Personal best: " + (isNewPB ? guesses : oldBest) + " guesses");
             } else {
-                personalBest.setText("Personal best: none yet");
+                personalBest.setText("Personal best: N/A");
             }
         } else if (game == 2) {
             boolean hasBest = prefs.contains(HANGMAN_HIGHSCORE);
@@ -84,13 +83,13 @@ public class ResultActivity extends AppCompatActivity {
             }
 
             if (isNewPB || hasBest) {
-                personalBest.setText("Personal best: " + oldBest + " guesses");
+                personalBest.setText("Personal best: " + (isNewPB ? guesses : oldBest) + " guesses");
             } else {
-                personalBest.setText("Personal best: none yet");
+                personalBest.setText("Personal best: N/A");
             }
         } else if (game == 3) {
             boolean hasBest = prefs.contains(SEARCH_HIGHSCORE);
-            int oldBest = prefs.getInt(SEARCH_HIGHSCORE, 20);
+            int oldBest = prefs.getInt(SEARCH_HIGHSCORE, 999);
             boolean isNewPB = solved && guesses < oldBest;
 
             if (isNewPB) {
@@ -99,6 +98,12 @@ public class ResultActivity extends AppCompatActivity {
                 newPB.setVisibility(View.VISIBLE);
             } else {
                 newPB.setVisibility(View.GONE);
+            }
+
+            if (isNewPB || hasBest) {
+                personalBest.setText("Personal best: " + (isNewPB ? guesses : oldBest) + " guesses");
+            } else {
+                personalBest.setText("Personal best: N/A");
             }
         }
 

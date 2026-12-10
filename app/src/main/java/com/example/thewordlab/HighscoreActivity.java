@@ -18,7 +18,7 @@ public class HighscoreActivity extends AppCompatActivity {
     public static final String FILE_NAME = "prefs_file";
     public static final String WORDLE_HIGHSCORE = "WORDLE_HIGHSCORE";
     public static final String HANGMAN_HIGHSCORE = "HANGMAN_HIGHSCORE";
-    public static final String WSEARCH_HIGHSCORE = "WSEARCH_HIGHSCORE";
+    public static final String SEARCH_HIGHSCORE = "SEARCH_HIGHSCORE";
     public static final String WORDLE_GAMES = "WORDLE_GAMES";
     public static final String HANGMAN_GAMES = "HANGMAN_GAMES";
     public static final String WSEARCH_GAMES = "WSEARCH_GAMES";
@@ -45,7 +45,6 @@ public class HighscoreActivity extends AppCompatActivity {
         });
 
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
 
         String name = prefs.getString("displayName", "");
         if (name.isEmpty()) {
@@ -56,7 +55,7 @@ public class HighscoreActivity extends AppCompatActivity {
 
         wordleHscore.setText(getString(R.string.wordle_label) + " " + scoreText(WORDLE_HIGHSCORE));
         hangmanHscore.setText(getString(R.string.hangman_label) + " " + scoreText(HANGMAN_HIGHSCORE));
-        wSearchHscore.setText(getString(R.string.wsearch_label) + " " + scoreText(WSEARCH_HIGHSCORE));
+        wSearchHscore.setText(getString(R.string.wsearch_label) + " " + scoreText(SEARCH_HIGHSCORE));
 
         wordleGames.setText(getString(R.string.games_played) + " " + prefs.getInt(WORDLE_GAMES, 0));
         hangmanGames.setText(getString(R.string.games_played) + " " + prefs.getInt(HANGMAN_GAMES, 0));
