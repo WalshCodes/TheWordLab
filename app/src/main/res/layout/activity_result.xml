@@ -8,58 +8,63 @@
     android:orientation="vertical"
     android:gravity="center"
     android:paddingTop="64dp"
-    android:paddingStart="48dp"
-    android:paddingEnd="48dp"
     tools:context=".ResultActivity">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/solvedIt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            tools:text="@string/result_solved" />
 
 
-    <TextView
-        android:id="@+id/solvedIt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        tools:text="@string/result_solved" />
+        <TextView
+            android:id="@+id/revealWord"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textSize="20sp"
+            tools:text="The word was PLANT" />
 
 
-    <TextView
-        android:id="@+id/revealWord"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textSize="16sp"
-        tools:text="The word was PLANT" />
+        <TextView
+            android:id="@+id/totalGuesses"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:textSize="18sp"
+            tools:text="Guesses: " />
+
+        <TextView
+            android:id="@+id/personalBest"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textSize="18sp"
+            tools:text="Personal Best: " />
 
 
-    <TextView
-        android:id="@+id/totalGuesses"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        tools:text="Guesses: 3" />
-
-    <TextView
-        android:id="@+id/personalBest"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        tools:text="Personal Best: 4" />
-
-
-    <TextView
-        android:id="@+id/newPB"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/result_new_pb"
-        android:textStyle="bold" />
-
-
-    <Button
-        android:id="@+id/playAgain"
+        <TextView
+            android:id="@+id/newPB"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/result_new_pb"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+<<<<<<< Updated upstream
         android:layout_marginTop="32dp"
         android:text="@string/play_again"
         style="@style/button"/>
@@ -71,4 +76,21 @@
         android:layout_marginTop="8dp"
         android:text="@string/main_menu"
         style="@style/button"/>
+=======
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/playAgain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/play_again" />
+
+        <Button
+            android:id="@+id/mainMenu"
+            android:layout_weight="1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/main_menu" />
+    </LinearLayout>
+>>>>>>> Stashed changes
 </LinearLayout>
