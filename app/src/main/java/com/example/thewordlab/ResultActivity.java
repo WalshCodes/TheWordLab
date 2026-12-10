@@ -84,7 +84,7 @@ public class ResultActivity extends AppCompatActivity {
         if (game == 1) {
             boolean hasBest = prefs.contains(WORDLE_HIGHSCORE);
             int oldBest = prefs.getInt(WORDLE_HIGHSCORE, 5);
-            boolean isNewPB = solved && guesses < oldBest;
+            boolean isNewPB = solved && (!hasBest || guesses < oldBest);
 
             if (isNewPB) {
                 prefs.edit().putInt(WORDLE_HIGHSCORE, guesses).apply();
@@ -94,15 +94,15 @@ public class ResultActivity extends AppCompatActivity {
                 newPB.setVisibility(View.GONE);
             }
 
-            if (isNewPB || hasBest) {
-                personalBest.setText("Personal best: " + (isNewPB ? guesses : oldBest) + " guesses");
+            if (hasBest) {
+                personalBest.setText("Personal best: " + oldBest + " guesses");
             } else {
                 personalBest.setText("Personal best: N/A");
             }
         } else if (game == 2) {
             boolean hasBest = prefs.contains(HANGMAN_HIGHSCORE);
             int oldBest = prefs.getInt(HANGMAN_HIGHSCORE, 20);
-            boolean isNewPB = solved && guesses < oldBest;
+            boolean isNewPB = solved && (!hasBest || guesses < oldBest);
 
             if (isNewPB) {
                 prefs.edit().putInt(HANGMAN_HIGHSCORE, guesses).apply();
@@ -112,15 +112,15 @@ public class ResultActivity extends AppCompatActivity {
                 newPB.setVisibility(View.GONE);
             }
 
-            if (isNewPB || hasBest) {
-                personalBest.setText("Personal best: " + (isNewPB ? guesses : oldBest) + " guesses");
+            if (hasBest) {
+                personalBest.setText("Personal best: " + oldBest + " guesses");
             } else {
                 personalBest.setText("Personal best: N/A");
             }
         } else if (game == 3) {
             boolean hasBest = prefs.contains(SEARCH_HIGHSCORE);
             int oldBest = prefs.getInt(SEARCH_HIGHSCORE, 999);
-            boolean isNewPB = solved && guesses < oldBest;
+            boolean isNewPB = solved && (!hasBest || guesses < oldBest);
 
             if (isNewPB) {
                 prefs.edit().putInt(SEARCH_HIGHSCORE, guesses).apply();
@@ -130,8 +130,8 @@ public class ResultActivity extends AppCompatActivity {
                 newPB.setVisibility(View.GONE);
             }
 
-            if (isNewPB || hasBest) {
-                personalBest.setText("Personal best: " + (isNewPB ? guesses : oldBest) + " guesses");
+            if (hasBest) {
+                personalBest.setText("Personal best: " + oldBest + " guesses");
             } else {
                 personalBest.setText("Personal best: N/A");
             }
