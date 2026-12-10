@@ -214,15 +214,19 @@ public class SearchActivity extends AppCompatActivity {
                 foundWords++;
                 revealWord(i);
                 if (foundWords == words.length) {
+                    //Update game count
                     SharedPreferences prefs = getSharedPreferences(HighscoreActivity.FILE_NAME, MODE_PRIVATE);
-                    int best = prefs.getInt(HighscoreActivity.WSEARCH_HIGHSCORE, 0);
+                    int games = prefs.getInt(HighscoreActivity.WSEARCH_GAMES, 0) + 1;
+                    prefs.edit().putInt(HighscoreActivity.WSEARCH_GAMES, games).apply();
 
-                    if (best == 0 || guesses < best) { //Initial highscore is 0
-                        prefs.edit().putInt(HighscoreActivity.WSEARCH_HIGHSCORE, guesses).apply();
-                        Toast.makeText(this, "New highscore: " + guesses + " guesses!", Toast.LENGTH_LONG).show();
-                    } else {
-                        Toast.makeText(this, "You solved the puzzle in " + guesses + " guesses!", Toast.LENGTH_LONG).show();
-                    }
+                    Intent result = new Intent(SearchActivity.this, ResultActivity.class);
+                    result.putExtra("solved", true);
+                    result.putExtra("guesses", guesses);
+                    result.putExtra("word", words[0]);
+                    result.putExtra("game", 3);
+                    startActivity(result);
+                    finish();
+                    return;
                 }
                 input.setText("");
                 return;

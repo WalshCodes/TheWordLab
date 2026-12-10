@@ -64,7 +64,7 @@
         android:text="@string/hangman_reset" />
 
     <Button
-        android:id="@+id/wsearch_reset_button"
+        android:id="@+id/search_reset_button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"

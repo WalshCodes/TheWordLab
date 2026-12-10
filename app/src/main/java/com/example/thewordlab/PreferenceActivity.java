@@ -41,7 +41,7 @@ public class PreferenceActivity extends AppCompatActivity {
         darkButton = findViewById(R.id.dark_button);
         wordleReset = findViewById(R.id.wordle_reset_button);
         hangmanReset = findViewById(R.id.hangman_reset_button);
-        wSearchReset = findViewById(R.id.wsearch_reset_button);
+        wSearchReset = findViewById(R.id.search_reset_button);
         mainMenu = findViewById(R.id.main_menu_button);
         main = findViewById(R.id.main);
         tv1 = findViewById(R.id.tv1);
@@ -102,7 +102,7 @@ public class PreferenceActivity extends AppCompatActivity {
         wSearchReset.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                editor.remove(WSEARCH_HIGHSCORE).apply();
+                editor.remove(SEARCH_HIGHSCORE).apply();
                 Toast.makeText(PreferenceActivity.this, "Word Search highscore reset", Toast.LENGTH_SHORT).show();
             }
         });
@@ -115,6 +115,5 @@ public class PreferenceActivity extends AppCompatActivity {
                 finish();
             }
         });
-
     }
 }
