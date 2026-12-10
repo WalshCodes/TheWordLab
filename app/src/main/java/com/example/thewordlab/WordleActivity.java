@@ -2,10 +2,12 @@ package com.example.thewordlab;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -19,9 +21,11 @@ public class WordleActivity extends AppCompatActivity {
 
     public static final String FILE_NAME = "prefs_file";
     public static final String WORDLE_GAMES = "WORDLE_GAMES";
+    public static final String DARK_MODE = "DARK_MODE";
+    LinearLayout main;
     EditText guessInput;
     Button submitButton, mainMenuButton;
-    TextView guessesRemainingText;
+    TextView guessesRemainingText, nP, iP, iC, title;
     TextView[] row1, row2, row3, row4, row5;
     TextView[][] rows;
     WordleGame game;
@@ -44,6 +48,11 @@ public class WordleActivity extends AppCompatActivity {
         submitButton = findViewById(R.id.submit);
         mainMenuButton = findViewById(R.id.mainMenu);
         guessesRemainingText = findViewById(R.id.guessesRemaining);
+        nP = findViewById(R.id.notPres);
+        iP = findViewById(R.id.isPres);
+        iC = findViewById(R.id.isRight);
+        title = findViewById(R.id.title);
+        main = findViewById(R.id.main);
         row1 = new TextView[5];
         row2 = new TextView[5];
         row3 = new TextView[5];
@@ -78,6 +87,16 @@ public class WordleActivity extends AppCompatActivity {
 
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
+
+        if(prefs.getBoolean(DARK_MODE, false)) {
+            main.setBackgroundResource(R.color.black);
+            guessesRemainingText.setTextColor(Color.WHITE);
+            nP.setTextColor(Color.WHITE);
+            iP.setTextColor(Color.WHITE);
+            iC.setTextColor(Color.WHITE);
+            title.setTextColor(Color.WHITE);
+            guessInput.setTextColor(Color.WHITE);
+        }
         game = new WordleGame();
 
         mainMenuButton.setOnClickListener(new View.OnClickListener() {

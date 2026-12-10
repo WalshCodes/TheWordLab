@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="@color/white"
     android:paddingStart="32dp"
     android:paddingEnd="32dp"
     android:paddingTop="48dp"
@@ -14,7 +15,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/theme_title"
-        android:textSize="18sp" />
+        android:textSize="18sp"
+        android:id="@+id/tv1"/>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -44,7 +46,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="48dp"
         android:text="@string/reset_title"
-        android:textSize="18sp" />
+        android:textSize="18sp"
+        android:id="@+id/tv2"/>
 
     <Button
         android:id="@+id/wordle_reset_button"

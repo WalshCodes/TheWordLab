@@ -2,10 +2,12 @@ package com.example.thewordlab;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -24,7 +26,10 @@ public class SearchActivity extends AppCompatActivity {
     private boolean[] found;
     private int guesses = 0;
     private int foundWords = 0;
-    TextView guessCount;
+    public static final String FILE_NAME = "prefs_file";
+    public static final String DARK_MODE = "DARK_MODE";
+    LinearLayout main;
+    TextView guessCount, title;
     TextView[] r1, r2, r3, r4, r5, r6, letterViews;
     TextView[][] rows;
     EditText input;
@@ -77,6 +82,8 @@ public class SearchActivity extends AppCompatActivity {
         submit = findViewById(R.id.submit);
         menu = findViewById(R.id.mainMenu);
         guessCount = findViewById(R.id.guessCount);
+        title = findViewById(R.id.query);
+        main = findViewById(R.id.search);
 
         r1 = new TextView[5];
         r2 = new TextView[4];
@@ -108,8 +115,22 @@ public class SearchActivity extends AppCompatActivity {
         r6[2] = findViewById(R.id.six3);
         rows = new TextView[][]{r1, r2, r3, r4, r5, r6};
 
+        SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
+
         setUpLetters();
         updateCount(); //Reset to 0
+
+        if(prefs.getBoolean(DARK_MODE, false)) {
+            main.setBackgroundResource(R.color.black);
+            input.setTextColor(Color.WHITE);
+            guessCount.setTextColor(Color.WHITE);
+            title.setTextColor(Color.WHITE);
+            letterViews[0].setTextColor(Color.WHITE);
+            letterViews[1].setTextColor(Color.WHITE);
+            letterViews[2].setTextColor(Color.WHITE);
+            letterViews[3].setTextColor(Color.WHITE);
+            letterViews[4].setTextColor(Color.WHITE);
+        }
 
         submit.setOnClickListener(new View.OnClickListener() {
             @Override

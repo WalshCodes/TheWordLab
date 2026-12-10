@@ -1,11 +1,14 @@
 package com.example.thewordlab;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,7 +19,8 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class HangmanActivity extends AppCompatActivity {
-TextView lGuessed;
+TextView lGuessed, title;
+LinearLayout main;
 EditText guessInput;
 ImageView hangmanIV;
 Button submit, mainMenu;
@@ -25,6 +29,8 @@ String[] letters, guessed;
 boolean inWord, win;
 int guessCount, lives;
 private static final String testWord = "TEMPLE";
+public static final String FILE_NAME = "prefs_file";
+public static final String DARK_MODE = "DARK_MODE";
 private String solution = "";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,17 +58,33 @@ private String solution = "";
         guessCount = 0;
 
         lGuessed = findViewById(R.id.lettersGuessed);
+        title = findViewById(R.id.title);
         guessInput = findViewById(R.id.guess);
         hangmanIV = findViewById(R.id.hangmanIV);
         submit = findViewById(R.id.submit);
         mainMenu = findViewById(R.id.mainMenu);
+        main = findViewById(R.id.main);
         //Preset word for testing
-        solution = testWord.toLowerCase();
-        //solution = HangmanRepository.randomAnswer();
+        //solution = testWord.toLowerCase();
+        solution = HangmanRepository.randomAnswer();
 
         for (int i =0; i < solution.length(); i++){
             letters[i] = String.valueOf(solution.charAt(i));
             word[i].setText("_");
+        }
+        SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
+
+        if(prefs.getBoolean(DARK_MODE, false)) {
+            main.setBackgroundResource(R.color.black);
+            lGuessed.setTextColor(Color.WHITE);
+            title.setTextColor(Color.WHITE);
+            word[0].setTextColor(Color.WHITE);
+            word[1].setTextColor(Color.WHITE);
+            word[2].setTextColor(Color.WHITE);
+            word[3].setTextColor(Color.WHITE);
+            word[4].setTextColor(Color.WHITE);
+            word[5].setTextColor(Color.WHITE);
+            guessInput.setTextColor(Color.WHITE);
         }
 
         submit.setOnClickListener(new View.OnClickListener() {

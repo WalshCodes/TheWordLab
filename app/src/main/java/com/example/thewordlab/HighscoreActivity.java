@@ -2,9 +2,11 @@ package com.example.thewordlab;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -22,6 +24,7 @@ public class HighscoreActivity extends AppCompatActivity {
     public static final String WORDLE_GAMES = "WORDLE_GAMES";
     public static final String HANGMAN_GAMES = "HANGMAN_GAMES";
     public static final String WSEARCH_GAMES = "WSEARCH_GAMES";
+    public static final String DARK_MODE = "DARK_MODE";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +40,7 @@ public class HighscoreActivity extends AppCompatActivity {
         TextView wordleGames = findViewById(R.id.wordle_games);
         TextView hangmanGames = findViewById(R.id.hangman_games);
         TextView wordSGames = findViewById(R.id.wsearch_games);
+        LinearLayout main = findViewById(R.id.main);
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -46,6 +50,17 @@ public class HighscoreActivity extends AppCompatActivity {
 
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
+
+        if(prefs.getBoolean(DARK_MODE, false)){
+            main.setBackgroundResource(R.color.black);
+            title.setTextColor(Color.WHITE);
+            wordleHscore.setTextColor(Color.WHITE);
+            hangmanHscore.setTextColor(Color.WHITE);
+            wSearchHscore.setTextColor(Color.WHITE);
+            wordleGames.setTextColor(Color.WHITE);
+            hangmanGames.setTextColor(Color.WHITE);
+            wordSGames.setTextColor(Color.WHITE);
+        }
 
         String name = prefs.getString("displayName", "");
         if (name.isEmpty()) {

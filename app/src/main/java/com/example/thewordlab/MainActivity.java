@@ -2,9 +2,11 @@ package com.example.thewordlab;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -15,9 +17,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    TextView welcome;
+    TextView welcome, tv2;
     Button wordle, hangman, wordSearch, preference, highscore;
+    LinearLayout main;
     public static final String FILE_NAME = "prefs_file";
+    public static final String DARK_MODE = "DARK_MODE";
 
 
     @Override
@@ -32,11 +36,13 @@ public class MainActivity extends AppCompatActivity {
         });
 
         welcome = findViewById(R.id.welcomeBack);
+        tv2 = findViewById(R.id.tvChoose);
         wordle = findViewById(R.id.wordle);
         hangman = findViewById(R.id.hangman);
         wordSearch = findViewById(R.id.wordSearch);
         preference = findViewById(R.id.prefs);
         highscore = findViewById(R.id.personalBest);
+        main = findViewById(R.id.main);
 
 
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
@@ -46,6 +52,12 @@ public class MainActivity extends AppCompatActivity {
         } else {
             welcome.setText(getString(R.string.welcomeNew) + " " + prefs.getString("displayName",""));
             editor.putBoolean("firstTimeFlag", false).apply();
+        }
+
+        if(prefs.getBoolean(DARK_MODE, false)){
+            main.setBackgroundResource(R.color.black);
+            welcome.setTextColor(Color.WHITE);
+            tv2.setTextColor(Color.WHITE);
         }
 
         wordle.setOnClickListener(new View.OnClickListener() {

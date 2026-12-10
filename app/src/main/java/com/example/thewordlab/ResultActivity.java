@@ -2,9 +2,11 @@ package com.example.thewordlab;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -20,8 +22,10 @@ public class ResultActivity extends AppCompatActivity {
     public static final String WORDLE_HIGHSCORE = "WORDLE_HIGHSCORE";
     public static final String HANGMAN_HIGHSCORE = "HANGMAN_HIGHSCORE";
     public static final String SEARCH_HIGHSCORE = "SEARCH_HIGHSCORE";
+    public static final String DARK_MODE = "DARK_MODE";
     TextView solvedIt, revealWord, totalGuesses, personalBest, newPB;
     Button playAgain, mainMenu;
+    LinearLayout main;
     boolean solved;
     int guesses, game;
     String word;
@@ -43,6 +47,7 @@ public class ResultActivity extends AppCompatActivity {
         newPB = findViewById(R.id.newPB);
         playAgain = findViewById(R.id.playAgain);
         mainMenu = findViewById(R.id.mainMenu);
+        main = findViewById(R.id.main);
 
         Intent i = getIntent();
         solved = i.getBooleanExtra("solved", false);
@@ -51,6 +56,15 @@ public class ResultActivity extends AppCompatActivity {
         game = i.getIntExtra("game", 0);
 
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
+
+        if(prefs.getBoolean(DARK_MODE, false)){
+            main.setBackgroundResource(R.color.black);
+            solvedIt.setTextColor(Color.WHITE);
+            revealWord.setTextColor(Color.WHITE);
+            totalGuesses.setTextColor(Color.WHITE);
+            personalBest.setTextColor(Color.WHITE);
+            newPB.setTextColor(Color.WHITE);
+        }
 
         if (game == 1) {
             boolean hasBest = prefs.contains(WORDLE_HIGHSCORE);
