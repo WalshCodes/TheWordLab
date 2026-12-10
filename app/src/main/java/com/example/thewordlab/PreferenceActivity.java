@@ -26,6 +26,7 @@ public class PreferenceActivity extends AppCompatActivity {
     TextView tv1, tv2;
     Button lightButton, darkButton, wordleReset, hangmanReset, wSearchReset, mainMenu;
     LinearLayout main;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -49,7 +50,7 @@ public class PreferenceActivity extends AppCompatActivity {
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
 
-        if(prefs.getBoolean(DARK_MODE, false)){
+        if (prefs.getBoolean(DARK_MODE, false)) {
             main.setBackgroundResource(R.color.black);
             tv1.setTextColor(Color.WHITE);
             tv2.setTextColor(Color.WHITE);
@@ -58,7 +59,7 @@ public class PreferenceActivity extends AppCompatActivity {
         lightButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(!prefs.getBoolean(DARK_MODE, false)){
+                if (!prefs.getBoolean(DARK_MODE, false)) {
                     Toast.makeText(PreferenceActivity.this, "Light mode is already enabled", Toast.LENGTH_SHORT).show();
                 } else {
                     prefs.edit().putBoolean(DARK_MODE, false).apply();
@@ -72,7 +73,7 @@ public class PreferenceActivity extends AppCompatActivity {
         darkButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(prefs.getBoolean(DARK_MODE, false)){
+                if (prefs.getBoolean(DARK_MODE, false)) {
                     Toast.makeText(PreferenceActivity.this, "Dark mode is already enabled", Toast.LENGTH_SHORT).show();
                 } else {
                     prefs.edit().putBoolean(DARK_MODE, true).apply();
