@@ -29,7 +29,6 @@ TextView[] word;
 String[] letters, guessed;
 boolean inWord, win;
 int guessCount, lives;
-private static final String testWord = "TEMPLE";
 public static final String FILE_NAME = "prefs_file";
 public static final String DARK_MODE = "DARK_MODE";
 private String solution = "";
@@ -65,8 +64,6 @@ private String solution = "";
         submit = findViewById(R.id.submit);
         mainMenu = findViewById(R.id.mainMenu);
         main = findViewById(R.id.main);
-        //Preset word for testing
-        //solution = testWord.toLowerCase();
         solution = HangmanRepository.randomAnswer();
 
         for (int i =0; i < solution.length(); i++){
