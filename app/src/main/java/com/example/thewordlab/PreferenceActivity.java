@@ -20,7 +20,7 @@ public class PreferenceActivity extends AppCompatActivity {
     public static final String FILE_NAME = "prefs_file";
     public static final String WORDLE_HIGHSCORE = "WORDLE_HIGHSCORE";
     public static final String HANGMAN_HIGHSCORE = "HANGMAN_HIGHSCORE";
-    public static final String WSEARCH_HIGHSCORE = "WSEARCH_HIGHSCORE";
+    public static final String SEARCH_HIGHSCORE = "SEARCH_HIGHSCORE";
     public static final String DARK_MODE = "DARK_MODE";
 
     TextView tv1, tv2;
