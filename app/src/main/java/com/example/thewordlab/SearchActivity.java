@@ -216,8 +216,6 @@ public class SearchActivity extends AppCompatActivity {
                 if (foundWords == words.length) {
                     //Update game count
                     SharedPreferences prefs = getSharedPreferences(HighscoreActivity.FILE_NAME, MODE_PRIVATE);
-                    int games = prefs.getInt(HighscoreActivity.WSEARCH_GAMES, 0) + 1;
-                    prefs.edit().putInt(HighscoreActivity.WSEARCH_GAMES, games).apply();
 
                     Intent result = new Intent(SearchActivity.this, ResultActivity.class);
                     result.putExtra("solved", true);

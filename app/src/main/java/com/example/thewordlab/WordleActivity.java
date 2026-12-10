@@ -173,8 +173,6 @@ public class WordleActivity extends AppCompatActivity {
                         Toast.makeText(WordleActivity.this, "Please enter a valid english word for your guess.", Toast.LENGTH_SHORT).show();
                     }
                     if(game.isOver()){
-                        int games = prefs.getInt(WORDLE_GAMES, 0) + 1;
-                        editor.putInt(WORDLE_GAMES, games).apply();
                         Intent resultActivity = new Intent(WordleActivity.this, ResultActivity.class);
                         resultActivity.putExtra("solved", game.isWon());
                         resultActivity.putExtra("guesses", game.getGuessCount());

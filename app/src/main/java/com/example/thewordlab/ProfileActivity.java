@@ -43,6 +43,13 @@ public class ProfileActivity extends AppCompatActivity {
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
 
+        if (prefs.contains("displayName")) {
+            Intent i = new Intent(ProfileActivity.this, MainActivity.class);
+            startActivity(i);
+            finish();
+            return;
+        }
+
         if(prefs.getBoolean(DARK_MODE, false)) {
             main.setBackgroundResource(R.color.black);
             tv1.setTextColor(Color.WHITE);
