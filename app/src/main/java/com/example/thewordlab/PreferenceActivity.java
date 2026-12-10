@@ -17,7 +17,7 @@ public class PreferenceActivity extends AppCompatActivity {
     public static final String FILE_NAME = "prefs_file";
     public static final String WORDLE_HIGHSCORE = "WORDLE_HIGHSCORE";
     public static final String HANGMAN_HIGHSCORE = "HANGMAN_HIGHSCORE";
-    public static final String WSEARCH_HIGHSCORE = "WSEARCH_HIGHSCORE";
+    public static final String SEARCH_HIGHSCORE = "SEARCH_HIGHSCORE";
 
     Button lightButton, darkButton, wordleReset, hangmanReset, wSearchReset, mainMenu;
     @Override
@@ -35,7 +35,7 @@ public class PreferenceActivity extends AppCompatActivity {
         darkButton = findViewById(R.id.dark_button);
         wordleReset = findViewById(R.id.wordle_reset_button);
         hangmanReset = findViewById(R.id.hangman_reset_button);
-        wSearchReset = findViewById(R.id.wsearch_reset_button);
+        wSearchReset = findViewById(R.id.search_reset_button);
         mainMenu = findViewById(R.id.main_menu_button);
         SharedPreferences prefs = getSharedPreferences(FILE_NAME, MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
@@ -59,7 +59,7 @@ public class PreferenceActivity extends AppCompatActivity {
         wSearchReset.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                editor.remove(WSEARCH_HIGHSCORE).apply();
+                editor.remove(SEARCH_HIGHSCORE).apply();
                 Toast.makeText(PreferenceActivity.this, "Word Search highscore reset", Toast.LENGTH_SHORT).show();
             }
         });
@@ -72,6 +72,5 @@ public class PreferenceActivity extends AppCompatActivity {
                 finish();
             }
         });
-
     }
 }
