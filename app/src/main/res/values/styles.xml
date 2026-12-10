@@ -12,4 +12,8 @@
         <item name="android:textAllCaps">true</item>
         <item name="android:background">@drawable/cell_border</item>
     </style>
+
+    <style name="button">
+        <item name="backgroundTint">@color/button</item>
+    </style>
 </resources>

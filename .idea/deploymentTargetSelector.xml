@@ -12,7 +12,6 @@
           </Target>
         </DropdownSelection>
         <DialogSelection />
-      </SelectionState>
 	  <SelectionState runConfigName="ProfileActivity">
         <option name="selectionMode" value="DROPDOWN" />
         <DropdownSelection timestamp="2026-12-08T02:48:40.731855300Z">
